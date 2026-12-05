@@ -25,6 +25,7 @@
 </table>
 <p class="note"><a href="https://github.com/nekosponge/gestaloka-wiki">ゲスタロカ攻略wiki</a> のページです。</p>
 <script>
+  var LIST_URL = "https://raw.githubusercontent.com/wiki/nekosponge/gestaloka-wiki/パワーランキング参加者一覧.md";
   var NS = "gestaloka-wiki-power";
   var CHARS = [
     { key: "p01", name: "しろりー" },
@@ -114,6 +115,25 @@
       tbody.appendChild(tr);
     });
   }
+
+  function loadMembers() {
+    fetch(LIST_URL)
+      .then(function(r) { return r.ok ? r.text() : ""; })
+      .then(function(md) {
+        if (!md) return;
+        var found = [];
+        md.split("\n").forEach(function(line) {
+          var m = line.match(/^-\s*(p\d+)\s*[:：]\s*(.+)$/);
+          if (m) found.push({ key: m[1], name: m[2].trim() });
+        });
+        if (found.length) {
+          CHARS = found;
+          render();
+          CHARS.forEach(function(c) { load(c.key); });
+        }
+      })
+      .catch(function() {});
+  }
   function load(key) {
     fetch("https://abacus.jasoncameron.dev/get/" + NS + "/" + key)
       .then(function(r) { return r.ok ? r.json() : { value: 0 }; })
@@ -128,6 +148,8 @@
   }
   render();
   CHARS.forEach(function(c) { load(c.key); });
+  loadMembers();
 </script>
+<p style="text-align:center;color:#666;font-size:0.9em">参加者の追加・名前の変更は、Wikiの<a href="https://github.com/nekosponge/gestaloka-wiki/wiki/パワーランキング参加者一覧">参加者一覧</a>で、どなたでも編集できます。</p>
 </body>
 </html>
