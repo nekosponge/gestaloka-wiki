@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>最強パワーランキング | ゲスタロカ攻略wiki</title>
+<style>
+  body { font-family: sans-serif; margin: 2em auto; max-width: 640px; padding: 0 1em; color: #222; }
+  h1 { font-size: 1.4em; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border-bottom: 1px solid #ddd; padding: 0.45em 0.5em; text-align: left; }
+  td.count { text-align: right; font-variant-numeric: tabular-nums; }
+  button { padding: 0.35em 1em; border: 1px solid #bbb; border-radius: 6px; background: #f6f6f6; cursor: pointer; }
+  button:hover { background: #eee; }
+  .note { color: #666; font-size: 0.9em; }
+</style>
+</head>
+<body>
+<h1>最強パワーランキング</h1>
+<p>ゲスタロカ（冒険都市）のキャラクターの、投票によるパワーランキングです。</p>
+<p class="note">投票はボタンを押すだけです。アカウントは要りません。何回でも押せます。票数の多い順に並びます。</p>
+<table>
+  <thead><tr><th>順位</th><th>キャラクター</th><th style="text-align:right">票数</th><th></th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<p class="note"><a href="https://github.com/nekosponge/gestaloka-wiki">ゲスタロカ攻略wiki</a> のページです。</p>
+<script>
+  var NS = "gestaloka-wiki-power";
+  var CHARS = [
+    { key: "p01", name: "しろりー" },
+    { key: "p02", name: "スピ乃" },
+    { key: "p03", name: "ミリア" },
+    { key: "p04", name: "エミル" },
+    { key: "p05", name: "ネフ" },
+    { key: "p06", name: "オニキス" },
+    { key: "p07", name: "ミュゼット" },
+    { key: "p08", name: "クレア" },
+    { key: "p09", name: "米村デンコ" },
+    { key: "p10", name: "リオナ" },
+    { key: "p11", name: "ハル" },
+    { key: "p12", name: "コルスカ" },
+    { key: "p13", name: "鳴花" },
+    { key: "p14", name: "ナルカ" },
+    { key: "p15", name: "バルトロ" },
+    { key: "p16", name: "カルーネ" },
+    { key: "p17", name: "エルヴィラ" },
+    { key: "p18", name: "トビア" },
+    { key: "p19", name: "リネア" },
+    { key: "p20", name: "海月澪" },
+    { key: "p21", name: "ノッテ" },
+    { key: "p22", name: "つむぎ" },
+    { key: "p23", name: "エルンシェル" },
+    { key: "p24", name: "うまじ男" },
+    { key: "p25", name: "オルモ" },
+    { key: "p26", name: "ロロア" },
+    { key: "p27", name: "ミスターフグリ" },
+    { key: "p28", name: "シャオ" },
+    { key: "p29", name: "ぺぇうさ" },
+    { key: "p30", name: "ミチコ" },
+    { key: "p31", name: "メイリー" },
+    { key: "p32", name: "Doro" },
+    { key: "p33", name: "米村でんじろう" },
+    { key: "p34", name: "ムジーナ" },
+    { key: "p35", name: "黒髪ロング" },
+    { key: "p36", name: "ドスコイ" },
+    { key: "p37", name: "ベルタ" },
+    { key: "p38", name: "Muse" },
+    { key: "p39", name: "ハーゲン" },
+    { key: "p40", name: "うみ" },
+    { key: "p41", name: "マレ" },
+    { key: "p42", name: "ゾーイ" },
+    { key: "p43", name: "古本写本店主" },
+    { key: "p44", name: "花売りの店主" },
+    { key: "p45", name: "ハマオ" },
+    { key: "p46", name: "マノン" },
+    { key: "p47", name: "キッス" },
+    { key: "p48", name: "ミュゼ子" },
+    { key: "p49", name: "うに" },
+    { key: "p50", name: "ちまき" },
+    { key: "p51", name: "タンジィ" },
+    { key: "p52", name: "島津忠良" },
+    { key: "p53", name: "知咲" },
+    { key: "p54", name: "アザミ" }
+  ];
+  var counts = {};
+  function render() {
+    var sorted = CHARS.slice().sort(function(a, b) {
+      return (counts[b.key] || 0) - (counts[a.key] || 0);
+    });
+    var tbody = document.getElementById("rows");
+    tbody.innerHTML = "";
+    sorted.forEach(function(c, i) {
+      var tr = document.createElement("tr");
+      var rank = document.createElement("td"); rank.textContent = i + 1;
+      var name = document.createElement("td"); name.textContent = c.name;
+      var cnt = document.createElement("td"); cnt.className = "count"; cnt.textContent = counts[c.key] || 0;
+      var cell = document.createElement("td");
+      var btn = document.createElement("button"); btn.textContent = "投票する";
+      btn.onclick = function() { vote(c.key); };
+      cell.appendChild(btn);
+      tr.appendChild(rank); tr.appendChild(name); tr.appendChild(cnt); tr.appendChild(cell);
+      tbody.appendChild(tr);
+    });
+  }
+  function load(key) {
+    fetch("https://abacus.jasoncameron.dev/get/" + NS + "/" + key)
+      .then(function(r) { return r.ok ? r.json() : { value: 0 }; })
+      .then(function(j) { counts[key] = j.value || 0; render(); })
+      .catch(function() { counts[key] = counts[key] || 0; render(); });
+  }
+  function vote(key) {
+    fetch("https://abacus.jasoncameron.dev/hit/" + NS + "/" + key)
+      .then(function(r) { return r.json(); })
+      .then(function(j) { counts[key] = j.value; render(); })
+      .catch(function() {});
+  }
+  render();
+  CHARS.forEach(function(c) { load(c.key); });
+</script>
+</body>
+</html>

@@ -7,6 +7,7 @@
 - **[初めての方へ](guide/初めての方へ.md)** — 申請とは何か、いつ使うのか、結果をどこで確認するか。最初にここをお読みください。
 - **[困ったとき](guide/困ったときのFAQ.md)** — 困りごとの言葉から、該当の記事へ進めます。
 - **[最強リセマラランキング](https://nekosponge.github.io/gestaloka-wiki/ranking/最強リセマラランキング.html)** — 投票によるキャラクターのランキングです。
+- **[最強パワーランキング](https://nekosponge.github.io/gestaloka-wiki/ranking/最強パワーランキング.html)** — 投票によるパワーランキングです。
 
 ### 世界を探索する
 
@@ -54,6 +55,7 @@
 ### ランキング
 
 - [最強リセマラランキング](https://nekosponge.github.io/gestaloka-wiki/ranking/最強リセマラランキング.html) — 投票によるキャラクターのランキング。
+- [最強パワーランキング](https://nekosponge.github.io/gestaloka-wiki/ranking/最強パワーランキング.html) — 投票によるパワーランキング。
 
 ### 検証記録
 
